@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>YORON | يورون</title>
+<style>
+:root{
+ --bg:#f6f7fb;--surface:#fff;--surface2:#f0f2f7;--text:#171a25;--muted:#747b8d;
+ --line:#e5e8ef;--blue:#376cf6;--purple:#8051e8;--accent:linear-gradient(110deg,#3975ff,#8051e8);
+ --shadow:0 8px 28px rgba(26,39,75,.07);--danger:#df4557
+}
+:root.dark{
+ --bg:#0d1018;--surface:#151a26;--surface2:#202737;--text:#f4f6fc;--muted:#a0a9bc;
+ --line:#2a3345;--blue:#78a0ff;--purple:#b18cff;--accent:linear-gradient(110deg,#438bff,#9457ff);
+ --shadow:0 8px 28px rgba(0,0,0,.2);--danger:#ff7180
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;transition:background .25s,color .25s}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{height:68px;position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 4%;box-shadow:0 2px 12px rgba(0,0,0,.025)}
+.brand{font-size:27px;font-weight:1000;letter-spacing:2px;background:var(--accent);background-clip:text;color:transparent;white-space:nowrap}
+.brand span{display:block;color:var(--muted);font-size:9px;letter-spacing:4px;text-align:center;margin-top:-4px}
+.searchbar{display:flex;align-items:center;max-width:650px;flex:1;margin:auto;border:1px solid var(--line);background:var(--bg);border-radius:30px;overflow:hidden}
+.searchbar input{width:100%;border:0;outline:0;background:transparent;color:var(--text);padding:11px 18px}
+.searchbar button{border:0;background:transparent;color:var(--muted);font-size:20px;padding:6px 17px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);padding:10px 14px}
+.btn.primary{background:var(--accent);border:0;color:#fff;font-weight:700}
+.btn.icon{width:42px;height:42px;padding:0;font-size:18px}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:#fff;font-weight:700}
+.btn.soft{background:var(--surface2);border-color:transparent;color:var(--text)}
+.btn:hover,.action:hover{filter:brightness(.97);transform:translateY(-1px)}
+.btn,.action{transition:filter .16s,transform .16s,background .2s}
+.publish-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.segmented{display:flex;gap:8px;flex-wrap:wrap}
+.segmented label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:var(--bg);cursor:pointer}
+.segmented input{accent-color:var(--blue)}
+.viewer{position:fixed;inset:0;z-index:80;background:#080a10;color:#fff;display:none;grid-template-rows:auto 1fr}
+.viewer.active{display:grid}
+.viewer-head{display:flex;align-items:center;gap:14px;padding:12px 18px;background:#111522;border-bottom:1px solid #ffffff18}
+.viewer-head h2{font-size:15px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viewer-body{display:grid;place-items:center;min-height:0;padding:12px}
+.viewer-body video{max-width:100%;max-height:100%;width:auto;height:auto}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.account-state{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}
+.status-dot{width:9px;height:9px;border-radius:50%;background:#22b573;display:inline-block}
+
+.layout{max-width:1500px;margin:auto;display:grid;grid-template-columns:220px minmax(0,1fr)}
+.sidebar{position:sticky;top:68px;height:calc(100vh - 68px);padding:22px 14px;border-left:1px solid var(--line);background:var(--surface);overflow:auto}
+.nav-label{font-size:11px;color:var(--muted);padding:14px 12px 7px}
+.nav-item{width:100%;border:0;background:transparent;color:var(--muted);display:flex;align-items:center;gap:13px;padding:12px;border-radius:12px;text-align:right;margin:3px 0}
+.nav-item:hover,.nav-item.active{background:var(--surface2);color:var(--blue)}
+.nav-item.active{font-weight:700}
+.nav-icon{font-size:19px;width:22px;text-align:center}
+main{padding:28px 30px;min-width:0;min-height:calc(100vh - 68px)}
+.page{display:none}.page.active{display:block}
+.welcome{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 28px;margin-bottom:23px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:15px}
+.welcome h1{font-size:25px;margin:0 0 9px}.welcome p{color:var(--muted);margin:0;line-height:1.8}
+.welcome-mark{width:86px;height:86px;flex:none;border-radius:24px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:35px;font-weight:900;box-shadow:0 12px 25px #547cff33}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 15px}
+.section-head h2{font-size:19px;margin:0}.subtext{color:var(--muted);font-size:12px}
+.categories{display:flex;gap:8px;overflow:auto;padding:3px 0 14px;scrollbar-width:none}
+.category{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:24px;padding:8px 16px;white-space:nowrap}
+.category.active{background:var(--text);color:var(--surface);border-color:var(--text)}
+.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.video-card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .18s,box-shadow .18s}
+.video-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.video-thumb{width:100%;aspect-ratio:16/9;background:var(--surface2);position:relative;overflow:hidden;display:block;border:0;padding:0}
+.video-thumb img,.video-thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-empty{height:100%;display:grid;place-items:center;background:linear-gradient(135deg,var(--surface2),var(--bg));color:var(--muted);font-size:36px}
+.video-meta{display:flex;gap:11px;padding:13px 13px 8px}
+.avatar{width:39px;height:39px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:white;font-weight:800;overflow:hidden;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.video-meta h3{font-size:14px;line-height:1.6;margin:0 0 5px;word-break:break-word}
+.video-meta p{font-size:11px;line-height:1.8;color:var(--muted);margin:0}
+.card-actions{display:flex;gap:7px;flex-wrap:wrap;padding:7px 13px 13px}
+.action{border:0;background:var(--surface2);color:var(--muted);border-radius:9px;padding:7px 10px;font-size:12px}
+.action.selected{color:var(--blue);background:color-mix(in srgb,var(--blue) 13%,var(--surface))}
+.empty{padding:48px 20px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:16px;line-height:2}
+.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:5px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:7px;margin:12px 0}.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:700}
+.field input,.field textarea,.field select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);outline:0}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 13%,transparent)}
+.field textarea{min-height:100px;resize:vertical}
+.filebox{border:1px dashed var(--line);background:var(--bg);padding:16px;border-radius:12px}
+.filebox input{border:0;padding:6px 0;background:transparent}
+.preview{width:100%;max-width:330px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--surface2);display:none;margin-top:10px}
+.profile-head{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+.profile-photo{width:90px;height:90px;border-radius:50%;background:var(--accent);display:grid;place-items:center;color:white;font-size:28px;font-weight:900;overflow:hidden}
+.profile-photo img{width:100%;height:100%;object-fit:cover}
+.profile-stats{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:12px}
+.short-wrap{max-width:460px;margin:0 auto;height:min(76vh,760px);min-height:500px;overflow-y:auto;scroll-snap-type:y mandatory;border-radius:18px;background:#080a10;scrollbar-width:thin}
+.short-item{height:100%;min-height:500px;position:relative;scroll-snap-align:start;display:grid;place-items:center;background:#080a10;overflow:hidden}
+.short-item video{width:100%;height:100%;object-fit:contain}
+.short-placeholder{color:#fff;text-align:center;padding:25px}
+.short-overlay{position:absolute;bottom:0;right:0;left:0;padding:55px 17px 18px;background:linear-gradient(transparent,#000b);color:white;pointer-events:none}
+.short-overlay h3{margin:0 0 7px;font-size:16px}.short-overlay p{margin:0;font-size:12px;line-height:1.7}
+.short-controls{position:absolute;left:12px;bottom:24px;display:grid;gap:10px}
+.short-controls button{border:0;background:#ffffff22;color:white;border-radius:50%;width:42px;height:42px;font-size:17px;backdrop-filter:blur(8px)}
+.chat-placeholder{padding:40px;text-align:center;color:var(--muted)}
+.toast{position:fixed;bottom:24px;left:24px;z-index:50;padding:13px 18px;background:var(--text);color:var(--surface);border-radius:12px;box-shadow:var(--shadow);display:none}
+.mobile-nav{display:none}
+@media(max-width:1100px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:190px minmax(0,1fr)}main{padding:22px}}
+@media(max-width:700px){.settings-grid{grid-template-columns:1fr}.viewer-head{padding:10px 12px}
+ .topbar{height:60px;padding:0 12px;gap:10px}.brand{font-size:22px}.brand span{display:none}.top-actions .upload-top{display:none}
+ .layout{display:block}.sidebar{display:none}main{padding:15px 13px 90px;min-height:calc(100vh - 60px)}
+ .welcome{padding:19px}.welcome h1{font-size:20px}.welcome-mark{width:60px;height:60px;border-radius:18px;font-size:26px}
+ .video-grid{grid-template-columns:1fr;gap:14px}.video-card{border-radius:14px}.video-meta{padding:11px}
+ .mobile-nav{position:fixed;bottom:0;right:0;left:0;z-index:30;display:flex;justify-content:space-around;background:var(--surface);border-top:1px solid var(--line);padding:6px 3px calc(6px + env(safe-area-inset-bottom))}
+ .mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:10px;display:grid;gap:3px;justify-items:center;padding:5px 8px}
+ .mobile-nav button.active{color:var(--blue);font-weight:700}.mobile-nav b{font-size:19px;font-weight:400}
+ .form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:16px}
+ .short-wrap{height:calc(100dvh - 160px);min-height:440px;border-radius:14px}.short-item{min-height:440px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand">YORON<span>VIDEO COMMUNITY</span></div>
+ <div class="searchbar"><input id="search" type="search" placeholder="ابحث عن فيديو أو قناة..." aria-label="بحث"><button id="searchBtn" aria-label="بحث">⌕</button></div>
+ <div class="top-actions"><button class="btn soft" onclick="go('settings')">⚙ الإعدادات</button><button class="btn primary upload-top" onclick="go('upload')">＋ نشر فيديو</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar">
+ <div class="nav-label">التصفح</div>
+ <button class="nav-item active" data-page="home" onclick="go('home')"><span class="nav-icon">⌂</span> الرئيسية</button>
+ <button class="nav-item" data-page="shorts" onclick="go('shorts')"><span class="nav-icon">▷</span> YORON Shorts</button>
+ <button class="nav-item" data-page="explore" onclick="go('explore')"><span class="nav-icon">⌕</span> استكشاف</button>
+ <button class="nav-item" data-page="saved" onclick="go('saved')"><span class="nav-icon">▤</span> المحفوظات</button>
+ <div class="nav-label">قناتك</div>
+ <button class="nav-item" data-page="profile" onclick="go('profile')"><span class="nav-icon">◉</span> قناتي</button>
+ <button class="nav-item" data-page="upload" onclick="go('upload')"><span class="nav-icon">＋</span> نشر فيديو</button>
+ <button class="nav-item" data-page="settings" onclick="go('settings')"><span class="nav-icon">⚙</span> الإعدادات</button>
+</aside>
+<main>
+<section class="page active" id="home">
+ <div class="welcome"><div><h1>اكتشف عالم YORON</h1><p>شاهد الفيديوهات وشارك محتواك مع مجتمع يورون.</p></div><div class="welcome-mark">Y</div></div>
+
+ <div class="section-head"><h2>الفيديوهات</h2><span class="subtext" id="feedCount">فيديوهاتك المضافة</span></div>
+ <div class="video-grid" id="feed"></div>
+</section>
+<section class="page" id="explore"><div class="section-head"><h2>استكشاف</h2><span class="subtext">ابحث واكتشف محتوى جديداً</span></div><div class="video-grid" id="exploreFeed"></div></section>
+<section class="page" id="shorts"><div class="section-head"><h2>YORON Shorts</h2><span class="subtext">مرّر للأعلى أو للأسفل لمشاهدة المزيد</span></div><div class="short-wrap" id="shortFeed"></div></section>
+<section class="page" id="upload">
+ <div class="section-head"><h2>إنشاء منشور جديد</h2><span class="subtext">اختر نوع المحتوى ثم انشره</span></div>
+ <div class="panel">
+  <div class="field full"><label>نوع المنشور</label><div class="segmented">
+   <label><input type="radio" name="publishKind" value="video" checked> فيديو طويل</label>
+   <label><input type="radio" name="publishKind" value="short"> فيديو Shorts</label>
+  </div></div>
+  <div class="form-grid">
+   <div class="field full"><label>ملف الفيديو *</label><div class="filebox"><input type="file" id="videoFile" accept="video/*"><div class="subtext" id="fileHint">اختر الفيديو من هاتفك أو حاسوبك.</div><video class="preview" id="videoPreview" controls></video></div></div>
+   <div class="field full" id="thumbField"><label>الصورة المصغّرة (اختياري — للفيديو الطويل)</label><div class="filebox"><input type="file" id="thumbFile" accept="image/*"><img class="preview" id="thumbPreview" alt="معاينة الصورة المصغرة"></div></div>
+   <div class="field full"><label>عنوان المنشور *</label><input id="videoTitle" maxlength="100" placeholder="اكتب عنوان الفيديو"></div>
+   <div class="field full"><label>الوصف</label><textarea id="videoDesc" maxlength="2000" placeholder="اكتب وصفاً مختصراً..."></textarea></div>
+  </div>
+  <div class="publish-actions"><button class="btn primary" id="publishVideo">نشر الفيديو</button><button class="btn danger" id="cancelPublish">✕ إلغاء النشر</button></div>
+  <p class="subtext">سيُحفظ المحتوى على هذا الجهاز في هذه النسخة.</p>
+ </div>
+</section>
+<section class="page" id="saved"><div class="section-head"><h2>المحفوظات</h2></div><div class="video-grid" id="savedFeed"></div></section>
+<section class="page" id="profile">
+ <div class="panel">
+  <div class="profile-head"><div class="profile-photo" id="profileAvatar">Y</div><div><h2 id="profileNameHeading">قناتي</h2><div class="subtext">ملفك الشخصي على YORON</div><div class="profile-stats"><span id="profileVideoCount">0 فيديو</span><span id="profileLikeCount">0 إعجاب</span></div></div></div>
+  <div class="field"><label>صورة القناة</label><input type="file" id="profilePhotoInput" accept="image/*"></div>
+  <div class="field"><label>اسم القناة</label><input id="channelName" maxlength="40" placeholder="اسم قناتك"></div>
+  <div class="field"><label>نبذة عن القناة</label><textarea id="channelBio" maxlength="500" placeholder="اكتب نبذة عن قناتك..."></textarea></div>
+  <button class="btn primary" id="saveProfile">حفظ التغييرات</button>
+ </div>
+ <div class="section-head"><h2>فيديوهاتي</h2></div><div class="video-grid" id="myFeed"></div>
+</section>
+<section class="page" id="settings">
+ <div class="section-head"><h2>الإعدادات</h2><span class="subtext">إدارة حسابك وتجربة YORON</span></div>
+ <div class="settings-grid">
+  <div class="panel"><h3>الحساب</h3><div class="account-state"><span class="status-dot"></span><span id="accountStatus">أنت تستخدم YORON بوضع الضيف</span></div>
+   <p class="subtext">يمكنك إنشاء قناتك والنشر في وضع الضيف أو بعد تسجيل الدخول.</p>
+   <button class="btn primary" id="googleLogin">تسجيل الدخول بحساب Google</button>
+   <button class="btn soft" id="guestMode">المتابعة بوضع الضيف</button>
+   <button class="btn danger" id="logoutBtn" style="display:none">تسجيل الخروج</button>
+  </div>
+  <div class="panel"><h3>المظهر</h3><p class="subtext">يتغير المظهر تلقائياً حسب توقيت الجزائر.</p><p>الوضع الأسود من 19:00 إلى 05:59، والوضع الأبيض من 06:00 إلى 18:59.</p></div>
+  <div class="panel"><h3>التخزين</h3><p class="subtext">الفيديوهات المحفوظة في هذه النسخة تبقى على هذا الجهاز والمتصفح فقط.</p></div>
+  <div class="panel"><h3>عن YORON</h3><p class="subtext">نسخة محلية تجريبية، وليست متصلة بعد بخادم عام.</p></div>
+ </div>
+</section>
+</main>
+</div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true"><div class="viewer-head"><button class="btn danger" id="backFromVideo">← رجوع</button><h2 id="viewerTitle">مشاهدة الفيديو</h2></div><div class="viewer-body"><video id="viewerVideo" controls autoplay playsinline></video></div></div>
+<nav class="mobile-nav">
+ <button class="active" data-page="home" onclick="go('home')"><b>⌂</b>الرئيسية</button>
+ <button data-page="shorts" onclick="go('shorts')"><b>▷</b>Shorts</button>
+ <button data-page="upload" onclick="go('upload')"><b>＋</b>نشر</button>
+ <button data-page="explore" onclick="go('explore')"><b>⌕</b>بحث</button>
+ <button data-page="profile" onclick="go('profile')"><b>◉</b>قناتي</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const DB_NAME='yoron-local-v2', STORE='items';
+let db, videos=[], saved=new Set(), liked=new Set();
+let profile={name:'قناتي',bio:'',photo:null};
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2500)}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function tx(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE)}
+function allItems(){return new Promise((resolve,reject)=>{const r=tx().getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function saveItem(item){return new Promise((resolve,reject)=>{const r=tx('readwrite').put(item);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
+function deleteItem(id){return new Promise((resolve,reject)=>{const r=tx('readwrite').delete(id);r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error)})}
+function makeURL(blob){return blob?URL.createObjectURL(blob):''}
+function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function themeByClock(){
+ const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Algiers',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
+ const dark=hour>=19||hour<6;
+ document.documentElement.classList.toggle('dark',dark);
+ document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#0d1018':'#ffffff');
+}
+themeByClock();
+setInterval(themeByClock, 15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)themeByClock()});
+function go(page){closeVideo();document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='saved')renderSaved();if(page==='profile')renderProfile();if(page==='shorts')renderShorts();window.scrollTo({top:0,behavior:'smooth'})}
+function card(v){const thumb=v.thumbURL?`<img src="${v.thumbURL}" alt="">`:`<div class="thumb-empty">▶</div>`;return `<article class="video-card"><button class="video-thumb" onclick="openVideo('${v.id}')">${thumb}</button><div class="video-meta"><div class="avatar">${profile.photoURL?`<img src="${profile.photoURL}">`:'Y'}</div><div><h3>${escapeHTML(v.title)}</h3><p>${escapeHTML(profile.name)} · ${v.kind==='short'?'Short':'فيديو'}</p></div></div><div class="card-actions"><button class="action ${liked.has(v.id)?'selected':''}" onclick="toggleLike('${v.id}')">♥ ${v.likes||0}</button><button class="action ${saved.has(v.id)?'selected':''}" onclick="toggleSave('${v.id}')">▤ حفظ</button><button class="action" onclick="shareItem('${v.id}')">↗ مشاركة</button>${v.mine?`<button class="action" onclick="removeVideo('${v.id}')">حذف</button>`:''}</div></article>`}
+function renderFeed(){const list=videos.filter(v=>v.kind==='video');$('feed').innerHTML=list.map(card).join('')||`<div class="empty" style="grid-column:1/-1"><strong>لا توجد فيديوهات بعد</strong>انشر أول فيديو لك ليظهر هنا.</div>`;$('feedCount').textContent=list.length+' فيديو';$('exploreFeed').innerHTML=list.map(card).join('')||`<div class="empty" style="grid-column:1/-1"><strong>لا يوجد محتوى للاستكشاف</strong>الفيديوهات التي تنشرها ستظهر هنا.</div>`}
+function renderSaved(){$('savedFeed').innerHTML=videos.filter(v=>saved.has(v.id)).map(card).join('')||`<div class="empty" style="grid-column:1/-1"><strong>قائمة المشاهدة فارغة</strong>احفظ فيديوهات لتعود إليها لاحقاً.</div>`}
+function renderProfile(){ $('channelName').value=profile.name;$('channelBio').value=profile.bio;$('profileNameHeading').textContent=profile.name;$('profileAvatar').innerHTML=profile.photoURL?`<img src="${profile.photoURL}">`:'Y';const mine=videos.filter(v=>v.mine);$('profileVideoCount').textContent=mine.length+' فيديو';$('profileLikeCount').textContent=mine.reduce((n,v)=>n+(v.likes||0),0)+' إعجاب';$('myFeed').innerHTML=mine.map(card).join('')||`<div class="empty" style="grid-column:1/-1"><strong>قناتك فارغة حالياً</strong>الفيديوهات التي تنشرها ستظهر هنا.</div>`}
+function renderShorts(){const list=videos.filter(v=>v.kind==='short');$('shortFeed').innerHTML=list.map(v=>`<article class="short-item"><video src="${v.videoURL}" controls playsinline loop preload="metadata"></video><div class="short-overlay"><h3>${escapeHTML(v.title)}</h3><p>${escapeHTML(profile.name)}${v.description?' · '+escapeHTML(v.description):''}</p></div><div class="short-controls"><button onclick="toggleLike('${v.id}')">♥</button><button onclick="shareItem('${v.id}')">↗</button></div></article>`).join('')||`<div class="short-item"><div class="short-placeholder"><div style="font-size:54px">▷</div><h3>لا توجد فيديوهات Shorts بعد</h3><p>انشر أول فيديو قصير ليظهر هنا.</p><p>انشر Shorts من زر «نشر فيديو» في القائمة.</p></div></div>`}
+async function publish(){
+ const kind=document.querySelector('input[name="publishKind"]:checked')?.value||'video';
+ const file=$('videoFile').files[0],title=$('videoTitle').value.trim();
+ if(!file||!title){toast('اختر ملف فيديو واكتب عنواناً');return}
+ if(!file.type.startsWith('video/')){toast('الملف المختار ليس فيديو');return}
+ const item={id:crypto.randomUUID(),kind,title,description:$('videoDesc').value,videoBlob:file,thumbBlob:kind==='video'?($('thumbFile').files[0]||null):null,likes:0,mine:true,createdAt:Date.now()};
+ try{await saveItem(item);await loadVideos();resetPublishForm();toast(kind==='short'?'تم نشر الـ Short على هذا الجهاز':'تم نشر الفيديو على هذا الجهاز');go(kind==='short'?'shorts':'home')}
+ catch(e){console.error(e);toast('تعذر حفظ الفيديو. قد تكون مساحة التخزين غير كافية.')}
+}
+function resetPublishForm(){
+ $('videoFile').value='';$('thumbFile').value='';$('videoTitle').value='';$('videoDesc').value='';
+ $('videoPreview').removeAttribute('src');$('videoPreview').style.display='none';
+ $('thumbPreview').removeAttribute('src');$('thumbPreview').style.display='none';
+ document.querySelector('input[name="publishKind"][value="video"]').checked=true;updatePublishKind();
+}
+function updatePublishKind(){
+ const kind=document.querySelector('input[name="publishKind"]:checked')?.value||'video';
+ $('thumbField').style.display=kind==='video'?'block':'none';
+ $('fileHint').textContent=kind==='short'?'اختر فيديو قصيراً ويفضّل أن يكون عمودياً.':'اختر فيديو طويلاً من هاتفك أو حاسوبك.';
+ $('publishVideo').textContent=kind==='short'?'نشر الـ Short':'نشر الفيديو';
+}
+function openVideo(id){
+ const v=videos.find(x=>x.id===id);if(!v)return;
+ $('viewerTitle').textContent=v.title;$('viewerVideo').src=v.videoURL;
+ $('viewer').classList.add('active');document.body.style.overflow='hidden';
+ $('viewerVideo').play().catch(()=>{});
+}
+function closeVideo(){
+ const viewer=$('viewer');if(!viewer?.classList.contains('active'))return;
+ $('viewerVideo').pause();$('viewerVideo').removeAttribute('src');$('viewerVideo').load();
+ viewer.classList.remove('active');document.body.style.overflow='';
+}
+async function loadVideos(){videos.forEach(v=>{if(v.videoURL)URL.revokeObjectURL(v.videoURL);if(v.thumbURL)URL.revokeObjectURL(v.thumbURL)});const items=await allItems();videos=items.sort((a,b)=>b.createdAt-a.createdAt).map(v=>({...v,videoURL:makeURL(v.videoBlob),thumbURL:makeURL(v.thumbBlob)}));renderFeed();renderProfile();if($('shorts').classList.contains('active'))renderShorts()}
+async function removeVideo(id){if(!confirm('هل تريد حذف هذا الفيديو نهائياً من هذا الجهاز؟'))return;await deleteItem(id);saved.delete(id);liked.delete(id);await loadVideos();renderSaved();toast('تم حذف الفيديو')}
+function openVideo(id){const v=videos.find(x=>x.id===id);if(!v)return;const win=window.open('','_blank');if(!win){toast('اسمح بفتح نافذة جديدة لمشاهدة الفيديو');return}const url=v.videoURL;win.document.write(`<title>${escapeHTML(v.title)}</title><body style="margin:0;background:#090b10;display:grid;place-items:center;height:100vh"><video src="${url}" controls autoplay style="max-width:100%;max-height:100%;"></video></body>`)}
+async function toggleLike(id){const v=videos.find(x=>x.id===id);if(!v)return;v.likes=Math.max(0,(v.likes||0)+(liked.has(id)?-1:1));liked.has(id)?liked.delete(id):liked.add(id);await saveItem({...v,videoURL:undefined,thumbURL:undefined});await loadVideos()}
+function toggleSave(id){saved.has(id)?saved.delete(id):saved.add(id);renderFeed();renderSaved();toast(saved.has(id)?'تم حفظ الفيديو':'تمت إزالة الفيديو من المحفوظات')}
+async function shareItem(id){const url=location.href.split('#')[0]+'#'+id;try{if(navigator.share)await navigator.share({title:'YORON',url});else{await navigator.clipboard.writeText(url);toast('تم نسخ الرابط')}}catch(e){if(e.name!=='AbortError')toast('تعذرت المشاركة من هذا المتصفح')}}
+$('publishVideo').onclick=publish;
+$('cancelPublish').onclick=()=>{resetPublishForm();toast('تم إلغاء إعداد المنشور')};
+document.querySelectorAll('input[name="publishKind"]').forEach(el=>el.addEventListener('change',updatePublishKind));
+$('backFromVideo').onclick=closeVideo;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVideo()});
+updatePublishKind();
+$('saveProfile').onclick=async()=>{profile.name=$('channelName').value.trim()||'قناتي';profile.bio=$('channelBio').value;renderProfile();toast('تم حفظ بيانات القناة على هذه الجلسة')};
+$('profilePhotoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return toast('اختر صورة');const r=new FileReader();r.onload=()=>{profile.photoURL=r.result;$('profileAvatar').innerHTML=`<img src="${r.result}">`;toast('تم اختيار صورة القناة؛ اضغط حفظ التغييرات')};r.readAsDataURL(f)};
+function previewFile(inputId,previewId){$(inputId).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const p=$(previewId);p.src=URL.createObjectURL(f);p.style.display='block'})}
+previewFile('videoFile','videoPreview');previewFile('thumbFile','thumbPreview');
+let accountMode='guest';
+function setAccountMode(mode){
+ accountMode=mode;
+ $('accountStatus').textContent=mode==='guest'?'أنت تستخدم YORON بوضع الضيف':'أنت تستخدم YORON بوضع الضيف';
+ $('guestMode').style.display='inline-block';$('logoutBtn').style.display='none';
+}
+$('guestMode').onclick=()=>{setAccountMode('guest');toast('أنت الآن في وضع الضيف')};
+$('logoutBtn').onclick=()=>{setAccountMode('guest');toast('تم تسجيل الخروج')};
+$('googleLogin').onclick=()=>toast('تسجيل Google الحقيقي يحتاج إعداد OAuth وخادماً للموقع؛ لم يتم ربطه بعد.');
+setAccountMode('guest');
+
+function search(){const q=$('search').value.trim().toLowerCase();go('explore');const list=videos.filter(v=>(v.title+' '+v.description).toLowerCase().includes(q));$('exploreFeed').innerHTML=list.map(card).join('')||`<div class="empty" style="grid-column:1/-1"><strong>لا توجد نتائج</strong>جرّب كلمات بحث أخرى.</div>`}
+$('searchBtn').onclick=search;$('search').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+(async()=>{try{db=await openDB();await loadVideos()}catch(e){console.error(e);toast('التخزين المحلي غير متاح في هذا المتصفح')}})();
+</script>
+</body>
+</html>
